@@ -1,12 +1,12 @@
 # Predicting the remaining useful life of turbofan engines
 
-*An LSTM on the NASA C-MAPSS data set FD001*
+*An LSTM on the NASA C-MAPSS dataset FD001*
 
 ## Problem and data
 
 We want to model the remaining useful life (RUL) of an aircraft gas turbine engine based on engine settings and engine sensor readings. The data is simulated by NASA's C-MAPSS program and follows a set of engines over their life. The results therefore apply to this benchmark and say nothing about the performance on real aircraft engines.
 
-We use data set FD001 with one fault mode. We have a training data set and a test dataset. The training dataset shows engine behaviour until failure while the test dataset stops earlier. This is where the model has to predict the remaining life cycle. For modelling purposes we will split the training data by engine into a training set of 80 engines and a validation set of 20 engines. We split by engine and not by row, because consecutive cycles of one engine are almost identical: the model would otherwise be validated on data it has practically seen. The ultimate model test will be done by the test data which the model has not seen during training.
+We use dataset FD001 with one fault mode. We have a training dataset and a test dataset. The training dataset shows engine behaviour until failure while the test dataset stops earlier. This is where the model has to predict the remaining life cycle. For modelling purposes we will split the training data by engine into a training set of 80 engines and a validation set of 20 engines. We split by engine and not by row, because consecutive cycles of one engine are almost identical: the model would otherwise be validated on data it has practically seen. The ultimate model test will be done by the test data which the model has not seen during training.
 
 The data is composed of the following variables:
 
@@ -94,7 +94,7 @@ Four of the five largest errors are predictions that are too late: the engines h
 
 ## Limitations
 
-- The results are based on one data set with one fault mode, one split and one training run. Another run will give a slightly different error.
+- The results are based on one dataset with one fault mode, one split and one training run. Another run will give a slightly different error.
 - The sensor selection and the limit of 125 were determined on all 100 training engines, including the 20 validation engines. For the sensors this makes no difference: repeating the selection on the 80 training engines alone gives the same 12 sensors. The limit of 125 was not repeated in this way, so the validation error may still be slightly too favourable. The test engines were not used for either choice.
 - The model cannot predict more than 125 cycles, so engines with a longer remaining life are always underestimated.
 - The limit of 125 was measured with a simple model and has not been tested against other limits in the LSTM.
@@ -111,6 +111,6 @@ Four of the five largest errors are predictions that are too late: the engines h
 The code and the text of this project were developed with the assistance of an AI tool (Claude, Anthropic). The author made the modelling choices, ran the code, reviewed the results and the text, and takes full responsibility for the content.
 
 # Data Citation
-Data Set Citation: A. Saxena and K. Goebel (2008). “Turbofan Engine Degradation Simulation Data Set”, NASA Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA
+dataset Citation: A. Saxena and K. Goebel (2008). “Turbofan Engine Degradation Simulation dataset”, NASA Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA
 
 https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/
