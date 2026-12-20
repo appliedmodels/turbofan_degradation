@@ -103,7 +103,9 @@ Four of the five largest errors are predictions that are too late: the engines h
 ## Files in this repository
 
 rul_limit_notebook.py: the analysis behind the limit of 125 cycles (logistic regression, AUC per distance from failure, bootstrap and robustness check).
+
 turbofan_lstm_notebook.py: loading the data, selecting the sensors, training the LSTM, the comparison with simpler models, and the graph.
+
 rul_windowing.py: splits the engines, scales the variables and cuts the 30-cycle windows. It is used by the LSTM notebook.
 
 ## Use of AI
